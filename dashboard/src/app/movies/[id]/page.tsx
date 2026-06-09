@@ -1,12 +1,14 @@
 import React from 'react'
+import { FaStar } from 'react-icons/fa';
 
 interface MovieProps {
-    params: {
-        id: string
-    }
+  params: Promise<{
+    id: string;
+  }>;
 }
 
-const MovieDetails = ({params}:MovieProps) => {
+const MovieDetails = async ({params}:MovieProps) => {
+      const { id } = await params;
 
     const movies = [
   {
@@ -71,7 +73,7 @@ const MovieDetails = ({params}:MovieProps) => {
   }
 ];
 
-const movie = movies.find((m) => m.id === params.id)
+const movie = movies.find((m) => m.id === id)
 
 
   return (
@@ -85,6 +87,39 @@ const movie = movies.find((m) => m.id === params.id)
     </div>
 
     {/* Rating & commment summary */}
+
+    <div className="bg-gray-800 p-6 rounded-xl shadow-lg">
+        <div className="flex justify-between items-center mb-6">
+            <div className="">
+                <p className="text-xl text-gray-300">Rating</p>
+                <div className="flex items-center text-yellow-400">
+                    <FaStar className='mr-1'/>
+                    <span className="text-2xl font-bold">{movie?.rating} / 5</span>
+                </div>
+            </div>
+            <div className="">
+                <p className="text-xl text-gray-300">Comments</p>
+                <p className="text-2xl font-semibold text-white">{movie?.comments}</p>
+            </div>
+        </div>
+    </div>
+    {/* Comment Section */}
+
+    <div className="">
+        <h3 className="text-3xl font-semibold text-white mb-4">
+            Comments
+        </h3>
+        <ul className="space-y-4">
+            {movie?.commentsList.map((comment, index) => (
+                <li
+                key={index}
+                className='bg-gray-800 p-4 rounded-lg hover:shadow-xl transition-shadow duration-300'
+                >
+                    <p className="text-gray-300">{comment}</p>
+                </li>
+            ))}
+        </ul>
+    </div>
    </div>
   )
 }

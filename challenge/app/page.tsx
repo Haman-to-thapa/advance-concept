@@ -1,4 +1,4 @@
-import Link from 'next/link'
+// import Link from 'next/link'
 import React from 'react'
 
 const Home = () => {
@@ -6,7 +6,8 @@ const Home = () => {
     <div className="">
       <h1 className="">Welcome to the Home Page</h1>
       <p className="">This is the landing of this website.</p>
-      <Link href={'/dashboard'}>Go To The Dashboard</Link>
+      {/* <Link href={'/dashboard'}>Go To The Dashboard</Link> */}
+
     </div>
   )
 }
